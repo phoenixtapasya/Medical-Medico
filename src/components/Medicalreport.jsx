@@ -72,10 +72,10 @@ function Medicalreport() {
       <Nav />
       <div className="w-full flex justify-center items-center flex-col mb-10">
         <h1 className="head_text">
-          <span className="orange_gradient">Mr. Medico</span>
+          <span className="orange_gradient">Medicine Database</span>
         </h1>
         <h2 className="desc">
-          This tool provides information about medicine usage and details.
+          Search our comprehensive database of 50,000+ medicines for detailed information about usage, dosage, and side effects.
         </h2>
 
         <div className="flex flex-row justify-around mt-5">
@@ -84,7 +84,7 @@ function Medicalreport() {
               <div
                 key={medicine}
                 onClick={handleMedicineClick}
-                className="cursor-pointer hover rounded-full bg-white border-solid border-2 border-orange-500 px-5 mx-2"
+                className="cursor-pointer hover:scale-105 transition-transform duration-300 rounded-full bg-white dark:bg-gray-800 border-solid border-2 border-primary-500 dark:border-primary-400 px-5 mx-2 text-gray-900 dark:text-white hover:bg-primary-50 dark:hover:bg-primary-900/20"
               >
                 {medicine}
               </div>
@@ -98,28 +98,27 @@ function Medicalreport() {
         <input
           placeholder="Search for a medicine"
           type="text"
-          className="w-full p-5 rounded-full border max-w-2xl"
+          className="w-full p-5 rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white max-w-2xl focus:border-primary-500 dark:focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:focus:ring-primary-800"
           value={inputMessage}
           onChange={handleInputChange}
         />
         <button
-          style={{ backgroundColor: isGenerating ? "grey" : "#eb5c0c" }}
           onClick={() => fetchMedicineInfo(inputMessage)}
-          className="my-5 border-gray-200 text-white flex h-10 w-full max-w-2xl items-center justify-center rounded-md border text-sm transition-all focus:outline-none"
+          className="my-5 primary_btn w-full max-w-2xl h-12 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           disabled={isGenerating}
         >
           <p className="text-sm">{isGenerating ? "Generating..." : "Submit"}</p>
         </button>
       </div>
 
-      {error && <p className="text-red-500 text-center">{error}</p>}
+      {error && <p className="text-red-500 dark:text-red-400 text-center">{error}</p>}
 
       {resultJSON && (
         <div className="max-w-2xl mx-auto">
           {Object.entries(resultJSON).map(([key, value]) => (
-            <div key={key} className="my-5 p-5 rounded-md border bg-white">
-              <h3 className="font-semibold text-lg mb-1">{key}:</h3>
-              <p>{value}</p>
+            <div key={key} className="my-5 p-5 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-lg">
+              <h3 className="font-semibold text-lg mb-1 text-gray-900 dark:text-white">{key}:</h3>
+              <p className="text-gray-700 dark:text-gray-300">{value}</p>
             </div>
           ))}
         </div>

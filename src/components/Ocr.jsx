@@ -141,14 +141,14 @@ OCR Text: ${cleanedText}`;
       <div className="w-full flex justify-center items-center flex-col">
         <Nav />
       </div>
-      <div className="flex flex-col items-center w-full max-w-xl p-12 mx-auto rounded-lg shadow-xl bg-white/30 ring-1 ring-gray-900/5 backdrop-blur-lg">
+      <div className="flex flex-col items-center w-full max-w-xl p-12 mx-auto rounded-lg shadow-xl glass_card">
         <form className="grid gap-3 w-full">
           <div>
-            <h2 className="text-xl font-semibold">Upload a file</h2>
-            <p className="text-sm text-gray-500">Accepted formats: .png, .jpg</p>
+            <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Upload a file</h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Accepted formats: .png, .jpg</p>
             <label
               htmlFor="image-upload"
-              className="group relative mt-2 flex h-72 cursor-pointer flex-col items-center justify-center rounded-md border border-gray-300 bg-white shadow-sm transition-all hover:bg-gray-50"
+              className="group relative mt-2 flex h-72 cursor-pointer flex-col items-center justify-center rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm transition-all hover:bg-gray-50 dark:hover:bg-gray-700"
             >
               {imagePreview ? (
                 <img
@@ -174,7 +174,7 @@ OCR Text: ${cleanedText}`;
                     <path d="M12 12v9"></path>
                     <path d="m16 16-4-4-4 4"></path>
                   </svg>
-                  <p className="mt-2 text-sm text-gray-500">Click to upload.</p>
+                  <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Click to upload.</p>
                 </div>
               )}
             </label>
@@ -190,7 +190,7 @@ OCR Text: ${cleanedText}`;
           <button
             style={{ backgroundColor: isGenerating ? "grey" : "#eb5c0c" }}
             onClick={convertImageToText}
-            className="border-gray-200 text-white flex h-10 w-full items-center justify-center rounded-md border text-sm transition-all focus:outline-none"
+            className="primary_btn w-full h-10 text-sm"
             disabled={isGenerating}
           >
             {isGenerating ? "Generating..." : "Generate report"}
@@ -198,15 +198,15 @@ OCR Text: ${cleanedText}`;
         </form>
       </div>
       <div className="mt-10">
-        <div className="flex flex-col items-center w-full max-w-xl py-12 mx-auto rounded-lg shadow-xl bg-white/30 ring-1 ring-gray-900/5 backdrop-blur-lg">
-          <h2 className="text-xl font-semibold">Interpreted Medical Report</h2>
-          <div className="stored-result mt-4">
-            {isLoading ? <p>Processing...</p> : <p>{result}</p>}
+        <div className="flex flex-col items-center w-full max-w-xl py-12 mx-auto rounded-lg shadow-xl glass_card">
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Interpreted Medical Report</h2>
+          <div className="stored-result mt-4 text-gray-700 dark:text-gray-300">
+            {isLoading ? <p className="text-center">Processing...</p> : <p className="whitespace-pre-wrap">{result}</p>}
           </div>
           {result && (
             <button
               onClick={downloadPDF}
-              className="mt-4 bg-blue-500 text-white px-4 py-2 rounded-md"
+              className="mt-4 primary_btn"
             >
               Download Report
             </button>
