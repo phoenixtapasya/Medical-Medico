@@ -1,0 +1,19 @@
+.logo {
+	width: 8rem;
+	display: block;
+  	margin: 0 auto;
+}
+
+@media screen and (min-width: 500px) {
+	.description {
+		font-size: 2rem;
+		line-height: 2rem;
+	}
+}
+
+@media screen and (max-width: 500px) {
+	.description {
+		font-size: 1.3rem;
+		line-height: 1.5rem;
+	}
+}
